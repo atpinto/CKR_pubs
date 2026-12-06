@@ -6,47 +6,53 @@
 <title>Publications | Centre for Kidney Research</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/ckr-icon.png">
+<meta name="theme-color" content="#3F1614">
 <style>
-/* Tokens: one accent (CKR teal), cool neutrals, one radius scale (8px surfaces/controls, pill badges). */
-:root{color-scheme:light;--bg:#f3f6f5;--surface:#fbfdfc;--ink:#132e2d;--muted:#4c6261;--faint:#6a7f7c;--line:#dbe5e1;--line-strong:#b5c8c0;--accent:#0f6b66;--accent-hover:#0b5652;--accent-ink:#fff;--accent-soft:#e2efeb;--header:#123a39;--header-ink:#f2f7f5;--header-muted:#b9cfc8;--warn-bg:#f6e9d9;--warn:#774717;--prog-bg:#e7eef4;--prog:#38556d;--error:#9a3f22;--shadow:0 1px 2px #0f3b3814,0 8px 24px -12px #0f3b3826;--radius:8px;--sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1716;--surface:#132120;--ink:#e2ebe8;--muted:#a1b5b1;--faint:#7f9692;--line:#223533;--line-strong:#35504c;--accent:#5ec3b9;--accent-hover:#7fd3ca;--accent-ink:#06211f;--accent-soft:#173430;--header:#0a1413;--header-ink:#e2ebe8;--header-muted:#97aea9;--warn-bg:#3a2a17;--warn:#f0c48f;--prog-bg:#1b2a36;--prog:#a9c4dc;--error:#f19a7c;--shadow:0 1px 2px #0006,0 8px 24px -12px #0008}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1716;--surface:#132120;--ink:#e2ebe8;--muted:#a1b5b1;--faint:#7f9692;--line:#223533;--line-strong:#35504c;--accent:#5ec3b9;--accent-hover:#7fd3ca;--accent-ink:#06211f;--accent-soft:#173430;--header:#0a1413;--header-ink:#e2ebe8;--header-muted:#97aea9;--warn-bg:#3a2a17;--warn:#f0c48f;--prog-bg:#1b2a36;--prog:#a9c4dc;--error:#f19a7c;--shadow:0 1px 2px #0006,0 8px 24px -12px #0008}
+/* Tokens follow the CKR Style Guide 2026: CKR brown #3F1614 and gold #D99A1D (logo), navy #263E68 (tables), black and white; Century Gothic type. */
+:root{color-scheme:light;--bg:#faf8f5;--surface:#ffffff;--ink:#241614;--muted:#5d5250;--faint:#766b68;--line:#ebe4db;--line-strong:#d3c7b8;--brand:#3F1614;--gold:#D99A1D;--gold-soft:#f8ecd2;--year:#9a6a0e;--accent:#263E68;--accent-hover:#1a2c4c;--accent-ink:#fff;--accent-soft:#e8ecf4;--primary:#3F1614;--primary-hover:#5c2420;--primary-ink:#fff;--header:#ffffff;--header-ink:#3F1614;--header-muted:#6b5f5c;--warn-bg:#f8ecd2;--warn:#7a4f08;--prog-bg:#e8ecf4;--prog:#263E68;--error:#a3321c;--shadow:0 1px 2px #3f161414,0 8px 24px -12px #3f161426;--radius:6px;--sans:"Century Gothic","CenturyGothic","Jost",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#160f0e;--surface:#201715;--ink:#f2ebe6;--muted:#c0b3ad;--faint:#9c8e88;--line:#33251f;--line-strong:#4f3c34;--brand:#f2ebe6;--gold:#e3a93a;--gold-soft:#3a2a12;--year:#e3a93a;--accent:#9db8e8;--accent-hover:#bdd0f2;--accent-ink:#0f1a2e;--accent-soft:#1f2a40;--primary:#e3a93a;--primary-hover:#efbd5c;--primary-ink:#241614;--header:#120c0b;--header-ink:#f2ebe6;--header-muted:#c0b3ad;--warn-bg:#3a2a12;--warn:#f0c77d;--prog-bg:#1f2a40;--prog:#bdd0f2;--error:#f0a08a;--shadow:0 1px 2px #0006,0 8px 24px -12px #0008}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#160f0e;--surface:#201715;--ink:#f2ebe6;--muted:#c0b3ad;--faint:#9c8e88;--line:#33251f;--line-strong:#4f3c34;--brand:#f2ebe6;--gold:#e3a93a;--gold-soft:#3a2a12;--year:#e3a93a;--accent:#9db8e8;--accent-hover:#bdd0f2;--accent-ink:#0f1a2e;--accent-soft:#1f2a40;--primary:#e3a93a;--primary-hover:#efbd5c;--primary-ink:#241614;--header:#120c0b;--header-ink:#f2ebe6;--header-muted:#c0b3ad;--warn-bg:#3a2a12;--warn:#f0c77d;--prog-bg:#1f2a40;--prog:#bdd0f2;--error:#f0a08a;--shadow:0 1px 2px #0006,0 8px 24px -12px #0008}
 
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
 button,input,select,textarea{font:inherit}button,select{cursor:pointer}
 button{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:9px 15px;border-radius:var(--radius);font-weight:550;font-size:14px;line-height:1.3;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .1s}
 button:hover{background:var(--accent-soft);border-color:var(--accent)}
 button:active:not(:disabled){transform:translateY(1px)}
 button:disabled{opacity:.45;cursor:default}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-button.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+button.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+button.primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wrap{max-width:1280px;margin:auto;padding:0 32px}
 .skip{position:absolute;left:-9999px}.skip:focus{position:fixed;left:16px;top:12px;background:var(--surface);color:var(--ink);padding:10px 14px;border-radius:var(--radius);z-index:10}
 [hidden]{display:none!important}
 
 /* Header */
-header{background:var(--header);color:var(--header-ink)}
-.masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;padding-top:12px;padding-bottom:12px}
-.brand{display:flex;align-items:center;gap:16px;min-width:0}
-.brand-logo{display:block;width:auto;height:56px;background:#fff;border-radius:6px;padding:3px}
-.brand strong{font-size:17px;font-weight:600;display:block;letter-spacing:-.01em}
-.brand small{display:block;color:var(--header-muted);font-size:13px;margin-top:1px}
+header{background:var(--header);color:var(--header-ink);border-top:6px solid #3F1614;box-shadow:inset 0 -3px 0 var(--gold)}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:96px;padding-top:14px;padding-bottom:17px}
+.brand{display:flex;align-items:center;gap:20px;min-width:0}
+.brand-logo{display:block;width:auto;height:62px;background:#fff;border-radius:4px}
+.brand-text{border-left:1px solid var(--line-strong);padding-left:20px}
+.brand strong{font-size:18px;font-weight:700;display:block;letter-spacing:0;color:var(--header-ink)}
+.brand small{display:block;color:var(--header-muted);font-size:13px;margin-top:2px}
 .account{display:flex;align-items:center;gap:12px}
 .account .auth-state{color:var(--header-muted);font-size:13px}
-.account button{background:transparent;color:var(--header-ink);border-color:#ffffff40}
-.account button:hover{background:#ffffff14;border-color:#ffffff80}
+.account button{background:transparent;color:var(--header-ink);border-color:var(--line-strong)}
+.account button:hover{background:var(--gold-soft);border-color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-logo{padding:4px 6px}}
+:root[data-theme="dark"] .brand-logo{padding:4px 6px}
 
 /* Intro */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end;padding:48px 0 36px}
-.hero h1{font-size:clamp(36px,4.6vw,52px);line-height:1.05;letter-spacing:-.035em;margin:0 0 12px;font-weight:650}
+.hero h1{font-size:clamp(36px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:700;color:var(--brand)}
+.hero h1::after{content:"";display:block;width:64px;height:4px;margin-top:14px;background:var(--gold);border-radius:2px}
 .hero p{max-width:56ch;margin:0;color:var(--muted);font-size:17px}
-.stats{display:grid;grid-template-columns:repeat(3,auto);gap:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.stats{display:grid;grid-template-columns:repeat(3,auto);gap:0;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);background:var(--surface)}
 .stat{padding:14px 22px}.stat+.stat{border-left:1px solid var(--line)}
-.stat strong{font:600 24px/1.2 var(--mono);display:block;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat strong{font:700 24px/1.2 var(--sans);display:block;color:var(--accent);font-variant-numeric:tabular-nums}
 .stat span{font-size:12px;color:var(--muted)}
 .hero-meta{display:grid;gap:8px;justify-items:end}.stamp{font-size:13px;color:var(--faint);margin:0}
 .stamp strong{color:var(--muted);font-weight:550}
@@ -59,7 +65,7 @@ header{background:var(--header);color:var(--header-ink)}
 input,select{display:block;width:100%;min-width:0;padding:10px 11px;border:1px solid var(--line-strong);border-radius:var(--radius);color:var(--ink);background:var(--surface);margin-top:6px;font-size:15px;transition:border-color .15s}
 input:hover,select:hover{border-color:var(--faint)}
 input::placeholder,textarea::placeholder{color:var(--faint)}
-.search-field input{padding-left:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236a7f7c' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center}
+.search-field input{padding-left:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23766b68' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center}
 .filter-bottom{display:grid;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .check{display:flex;align-items:flex-start;gap:9px;font-size:14px;color:var(--ink);line-height:1.4}
 .check input{width:17px;height:17px;margin:1px 0 0;flex:none;accent-color:var(--accent)}
@@ -82,15 +88,15 @@ progress{display:block;width:100%;height:8px;margin:12px 0 0;accent-color:var(--
 .actions{display:flex;gap:8px;align-items:center}
 .actions select{width:auto;margin:0;font-size:14px;padding:8px 10px}
 .publication{display:grid;grid-template-columns:52px minmax(0,1fr) 116px;gap:20px;padding:24px 0;border-bottom:1px solid var(--line);break-inside:avoid}
-.year{font:500 14px/1.9 var(--mono);color:var(--faint);font-variant-numeric:tabular-nums}
-.publication h2{font-size:18px;line-height:1.4;letter-spacing:-.012em;font-weight:600;margin:0 0 6px;max-width:72ch;text-wrap:pretty}
+.year{font:700 14px/1.9 var(--sans);color:var(--year);font-variant-numeric:tabular-nums}
+.publication h2{font-size:18px;line-height:1.4;letter-spacing:0;font-weight:700;margin:0 0 6px;max-width:72ch;text-wrap:pretty}
 .publication h2 a{color:var(--ink);text-decoration:none}
 .publication h2 a:hover{color:var(--accent);text-decoration:underline}
 .authors{font-size:14px;color:var(--muted);margin:0 0 3px}
 .citation{font-size:14px;margin:0;color:var(--muted)}
 .citation em{font-style:italic;color:var(--ink)}
 .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.badge{display:inline-block;padding:3px 10px;background:var(--accent-soft);color:var(--accent);border-radius:999px;font-size:12px;font-weight:550}
+.badge{display:inline-block;padding:3px 10px;background:var(--gold-soft);color:var(--brand);border-radius:999px;font-size:12px;font-weight:600}
 .badge.programme{background:var(--prog-bg);color:var(--prog)}
 .badge.alert{background:var(--warn-bg);color:var(--warn)}
 .record-bottom{display:flex;gap:6px 16px;align-items:baseline;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--faint)}
@@ -99,7 +105,7 @@ progress{display:block;width:100%;height:8px;margin:12px 0 0;accent-color:var(--
 .record-bottom .pmid{font-family:var(--mono);font-size:12px}
 .cites{text-align:right;padding-top:2px}
 .cites a{display:inline-flex;flex-direction:column;align-items:flex-end;text-decoration:none;color:var(--ink);border-radius:6px}
-.cites strong{font:600 22px/1.1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cites strong{font:700 22px/1.1 var(--sans);color:var(--accent);font-variant-numeric:tabular-nums}
 .cites span{white-space:nowrap;font-size:11px;color:var(--faint);margin-top:3px}
 .cites a:hover span{color:var(--accent);text-decoration:underline}
 .details{margin-top:10px;font-size:13px;color:var(--muted)}
@@ -121,19 +127,27 @@ progress{display:block;width:100%;height:8px;margin:12px 0 0;accent-color:var(--
 
 /* About + footer */
 .method{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 32px;color:var(--muted);font-size:14px}
-.method summary{cursor:pointer;color:var(--ink);font-size:16px;font-weight:600}
+.method summary{cursor:pointer;color:var(--brand);font-size:16px;font-weight:700}
 .method-body{max-width:72ch;columns:2 320px;column-gap:48px;margin-top:8px}
 .method-body p{margin:0 0 14px;break-inside:avoid}
 .method-body strong{color:var(--ink);font-weight:600}
 .method code{font:12px var(--mono);overflow-wrap:anywhere}
-.foot{border-top:1px solid var(--line);padding:20px 0 36px;font-size:13px;color:var(--faint);display:flex;justify-content:space-between;gap:16px}
+.foot{border-top:3px solid var(--brand);margin-top:8px;padding:28px 0 40px;font-size:13px;color:var(--muted);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:start}
+.affil h2,.social h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin:0 0 10px}
+.affil ol{margin:0 0 20px;padding-left:20px;color:var(--ink);font-size:14px;line-height:1.7}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:28px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 22px;width:fit-content}
+.logos img{display:block;width:auto}
+.logos .logo-ckr{height:52px}.logos .logo-usyd{height:58px}.logos .logo-kr{height:50px}
+.social ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px}
+.social a{font-weight:600;font-size:14px}
+.foot-meta{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint)}
 noscript p{padding:24px 0;color:var(--muted)}
 
 /* Dialogs */
-dialog{width:min(760px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 80px #06201f59;color:var(--ink);background:var(--surface)}
-dialog::backdrop{background:#0b2221b3}
+dialog{width:min(760px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 80px #1a0b0a59;color:var(--ink);background:var(--surface)}
+dialog::backdrop{background:#1a0d0cb3}
 .dialog-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 24px;background:var(--surface);border-bottom:1px solid var(--line)}
-.dialog-head h2{margin:0;font-size:21px;font-weight:600;letter-spacing:-.015em}
+.dialog-head h2{margin:0;font-size:21px;font-weight:700;color:var(--brand)}
 .icon-button{border:0;padding:4px 8px;font-size:24px;line-height:1;background:transparent}
 .editor-body{padding:22px 24px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-grid .wide{grid-column:1/-1}
@@ -177,16 +191,19 @@ button.danger:hover{background:var(--error);border-color:var(--error);color:var(
   .year{line-height:1.4}
   .cites{text-align:left;order:3}.cites a{flex-direction:row;align-items:baseline;gap:6px}.cites strong{font-size:16px}
   .skeleton{padding-left:0}
-  .pagination,.foot{flex-direction:column;align-items:flex-start}
+  .pagination,.foot-meta{flex-direction:column;align-items:flex-start}
+  .foot{grid-template-columns:1fr}
+  .brand-text{display:none}
+  .logos{gap:18px;padding:12px 14px}.logos .logo-ckr{height:40px}.logos .logo-usyd{height:44px}.logos .logo-kr{height:38px}
   .form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.pmid-row{grid-template-columns:1fr}
   .dialog-head,.editor-body,.dialog-actions{padding-left:16px;padding-right:16px}
 }
 
 /* Print */
 @media print{
-  :root{--bg:#fff;--surface:#fff;--ink:#132e2d;--muted:#4c6261;--faint:#4c6261;--line:#ccd8d3;--accent:#0f6b66}
+  :root{--bg:#fff;--surface:#fff;--ink:#241614;--muted:#5d5250;--faint:#5d5250;--line:#d3c7b8;--accent:#263E68;--brand:#3F1614;--gold:#D99A1D}
   body{background:#fff;font-size:11px}.wrap{max-width:none;padding:0}
-  header{background:#fff;color:var(--ink)}.brand small{color:var(--muted)}
+  header{background:#fff;color:var(--ink);box-shadow:none;border-top:0}.brand small{color:var(--muted)}
   .account,.stats,.stamp,.hero p,.sidebar,.update-panel,.actions,.pagination,.method,.foot,.skip,.details,dialog,.inline-edit{display:none!important}
   .hero{padding:12px 0;display:block}.hero h1{font-size:28px}
   .register{display:block;border:0;padding:0}
@@ -201,7 +218,7 @@ button.danger:hover{background:var(--error);border-color:var(--error);color:var(
 </head>
 <body>
 <a class="skip" href="#results">Skip to publications</a>
-<header><div class="wrap masthead"><div class="brand"><img class="brand-logo" src="getsitelogo.jpeg" alt="" aria-hidden="true"><div><strong>Centre for Kidney Research</strong><small>Sydney · The Children’s Hospital at Westmead</small></div></div><div class="account"><span id="auth-state" class="auth-state">Public read-only access</span><button id="sign-in" type="button">Editor sign in</button><button id="sign-out" type="button" hidden>Sign out</button></div></div></header>
+<header><div class="wrap masthead"><div class="brand"><img class="brand-logo" src="getsitelogo.jpeg" alt="Centre for Kidney Research"><div class="brand-text"><strong>Publication register</strong><small>The Children’s Hospital at Westmead · The University of Sydney</small></div></div><div class="account"><span id="auth-state" class="auth-state">Public read-only access</span><button id="sign-in" type="button">Editor sign in</button><button id="sign-out" type="button" hidden>Sign out</button></div></div></header>
 <main class="wrap">
 <section class="hero"><div><h1>Publications</h1><p>Explore the Centre’s publications by author, year, project or programme.</p></div><div class="hero-meta"><div class="stats"><div class="stat"><strong id="total-stat">0</strong><span>publication records</span></div><div class="stat"><strong id="year-range">-</strong><span>publication years</span></div><div class="stat"><strong id="matched-stat">0</strong><span>with associations</span></div></div><p class="stamp">Last checked <strong id="last-updated">14 September 2026</strong></p></div></section>
 <div class="register">
@@ -217,7 +234,7 @@ button.danger:hover{background:var(--error);border-color:var(--error);color:var(
 <details class="method"><summary>About this collection &amp; keeping it up to date</summary><div class="method-body"><p><strong>Live data.</strong> The collection contains <span id="coverage-count">0</span> records loaded from a Supabase PostgreSQL database. The committed <code>publications.csv</code> remains a portable backup.</p><p><strong>Automatic updates.</strong> The GitHub Actions workflow runs every Monday at 7:00 am in the Australia/Sydney timezone. It queries PubMed, refreshes the database and CSV backup, and preserves manually curated project/programme assignments.</p><p><strong>Citation counts.</strong> “Cited by” numbers come from Scopus (matched by DOI or PubMed ID) and link to the paper’s record on Scopus. They are looked up during the weekly run: new records first, then the records whose count is oldest, so older counts can be a little out of date; hover over a count to see when it was checked. A record shows no count until it has been checked and found in Scopus, and a count is never replaced by a failed lookup.</p><p><strong>Manual records and associations.</strong> Approved editors sign in with email and password. Use <strong>Add publication</strong> and enter a PMID to populate its citation from PubMed, or fill the fields yourself. Every record then has an <strong>Edit record &amp; associations</strong> button. <strong>Remove publication</strong> in that dialog deletes the record; removed PubMed records are not added back by the weekly update unless an editor adds the same PMID again. Enter one project or programme per line. Clicking <strong>Save record</strong> writes the change directly to the database and records it in the audit history.</p><p><strong>CSV backup.</strong> The associations are text in the <code>projects</code> and <code>programmes</code> columns, separated by <code> | </code>. Multi-value citation fields use JSON arrays so commas and semicolons round-trip safely.</p><p><strong>Coverage.</strong> The weekly updater uses the Centre/Center for Kidney Research affiliation query and retains only matching Sydney, Westmead, New South Wales or NSW affiliations. Existing records that can no longer be verified are retained with a review label. Manually added non-PubMed records are never removed.</p><p><strong>EndNote.</strong> “Export to EndNote” downloads the currently filtered records as a RIS file. In <a href="https://my.endnote.com" target="_blank" rel="noopener noreferrer">EndNote Online</a>, import it using RefMan RIS. Project and programme assignments are included as searchable keywords.</p><p>Each PubMed record links to its source. A <a id="alert-link" target="_blank" rel="noopener noreferrer">PubMed search alert</a> is also available.</p></div></details>
 <dialog id="login-dialog" aria-labelledby="login-title"><form id="login-form"><div class="dialog-head"><h2 id="login-title">Editor sign in</h2><button id="close-login" class="icon-button" type="button" aria-label="Close">×</button></div><div class="editor-body"><div class="form-grid"><label class="wide" for="login-email">Email<input id="login-email" type="email" autocomplete="username" required></label><label class="wide" for="login-password">Password<input id="login-password" type="password" autocomplete="current-password" required></label></div><p id="login-error" class="login-error" role="alert"></p><p class="password-note">Only accounts approved as publication editors can save changes.</p></div><div class="dialog-actions"><button id="cancel-login" type="button">Cancel</button><button id="submit-login" class="primary" type="submit">Sign in</button></div></form></dialog>
 <dialog id="editor" aria-labelledby="editor-title"><form id="editor-form"><div class="dialog-head"><h2 id="editor-title">Add publication</h2><button id="close-editor" class="icon-button" type="button" aria-label="Close">×</button></div><div class="editor-body"><div class="form-grid"><div class="wide"><div class="pmid-row"><label for="edit-pmid">PubMed ID (optional)<input id="edit-pmid" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 42715707"></label><button id="fetch-pmid" type="button">Populate from PubMed</button></div><p id="fetch-status" class="fetch-status" role="status" aria-live="polite"></p></div><label class="wide" for="edit-title">Title *<input id="edit-title" required></label><label for="edit-year">Year *<input id="edit-year" required inputmode="numeric" pattern="[0-9]{4}"></label><label for="edit-journal">Journal<input id="edit-journal"></label><label for="edit-abbreviation">Journal abbreviation<input id="edit-abbreviation"></label><label for="edit-doi">DOI<input id="edit-doi"></label><label class="wide" for="edit-authors">Authors<textarea id="edit-authors" placeholder="One author per line"></textarea></label><label for="edit-volume">Volume<input id="edit-volume"></label><label for="edit-issue">Issue<input id="edit-issue"></label><label for="edit-start-page">Start page or article number<input id="edit-start-page"></label><label for="edit-end-page">End page<input id="edit-end-page"></label><label class="wide" for="edit-affiliations">Affiliations<textarea id="edit-affiliations" placeholder="One affiliation per line"></textarea></label><label class="wide" for="edit-types">Publication types<textarea id="edit-types" placeholder="One type per line"></textarea></label><label for="edit-projects">Projects<textarea id="edit-projects" placeholder="One project per line"></textarea><span class="form-help">Manual entries replace automatic suggestions for this record.</span></label><label for="edit-programmes">Programmes<textarea id="edit-programmes" placeholder="One programme per line"></textarea><span class="form-help">Manual entries replace automatic suggestions for this record.</span></label></div></div><div class="dialog-actions"><button id="remove-record" class="danger" type="button" hidden>Remove publication</button><button id="cancel-editor" type="button">Cancel</button><button id="save-record" class="primary" type="submit">Save record</button></div></form></dialog>
-<footer class="foot"><span>Centre for Kidney Research · Publication register</span><span>Public metadata from PubMed and Scopus. Last checked <span id="footer-date">14 September 2026</span></span></footer>
+<footer class="foot"><div class="affil"><h2>Affiliations</h2><ol><li>Sydney School of Public Health, The University of Sydney</li><li>Centre for Kidney Research, The Children’s Hospital at Westmead</li></ol><div class="logos"><img class="logo-ckr" src="getsitelogo.jpeg" alt="Centre for Kidney Research"><img class="logo-usyd" src="assets/usyd-logo.jpg" alt="The University of Sydney"><img class="logo-kr" src="assets/kids-research-logo.png" alt="Kids Research, The Sydney Children’s Hospitals Network"></div></div><nav class="social" aria-label="CKR social media"><h2>Follow CKR</h2><ul><li><a href="https://www.linkedin.com/company/centre-for-kidney-research/posts/?feedView=all" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://www.facebook.com/groups/1809454393395776" target="_blank" rel="noopener noreferrer">Facebook</a></li><li><a href="https://x.com/CKRRenal" target="_blank" rel="noopener noreferrer">X</a></li></ul></nav><div class="foot-meta"><span>Centre for Kidney Research · Publication register</span><span>Public metadata from PubMed and Scopus. Last checked <span id="footer-date">14 September 2026</span></span></div></footer>
 <noscript><p>This searchable collection requires JavaScript. Enable it in your browser to view the publication records. No internet connection is needed to search the collection.</p></noscript>
 </main>
 <script src="config.js"></script>
