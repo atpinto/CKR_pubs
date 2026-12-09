@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import http.client
 import json
 import os
 import re
@@ -167,7 +168,7 @@ class PubMedClient:
                     payload = response.read()
                 self.last_request = time.monotonic()
                 return payload
-            except (urllib.error.URLError, TimeoutError) as error:
+            except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead) as error:
                 self.last_request = time.monotonic()
                 if attempt == 2:
                     raise RuntimeError(f"PubMed request failed after three attempts: {error}") from error
