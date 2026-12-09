@@ -1,0 +1,39 @@
+name: One-off publication refresh
+on:
+  push:
+    branches:
+      - run/refresh-publications-2026-12-09
+permissions:
+  contents: write
+concurrency:
+  group: publication-update
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Refresh publications without social posting
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          NCBI_EMAIL: ${{ vars.NCBI_EMAIL }}
+        run: python scripts/sync_database.py --csv publications.csv --no-citations
+      - name: Commit CSV backup
+        run: |
+          if git diff --quiet -- publications.csv; then
+            echo "No publication changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add publications.csv
+          git commit -m "Update publications from PubMed (one-off)"
+          git push origin HEAD:main
