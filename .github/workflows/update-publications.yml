@@ -2,7 +2,7 @@ name: Update publications from PubMed
 
 on:
   schedule:
-    - cron: "0 7 * * 1"
+    - cron: "0 7 * * 1,4"
       timezone: "Australia/Sydney"
   workflow_dispatch:
     inputs:

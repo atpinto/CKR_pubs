@@ -1,6 +1,6 @@
 # CKR publication register
 
-The Centre for Kidney Research publication register uses a public Supabase PostgreSQL database, a static GitHub Pages interface, and a weekly PubMed synchronization.
+The Centre for Kidney Research publication register uses a public Supabase PostgreSQL database, a static GitHub Pages interface, and twice-weekly PubMed synchronization.
 
 ```text
 repository root/
@@ -37,7 +37,7 @@ on conflict (user_id) do update set label = excluded.label;
 
 The security policies allow everyone to read publications. Only users listed in `private.publication_editors` may add, update, or delete records. Every database change is written to `public.publication_history`.
 
-Editors remove a record with **Remove publication** in its edit dialog. A removed PubMed record's PMID is stored in `public.excluded_publications`, and the weekly update skips it so the paper is not added back. Adding the same PMID again with **Add publication** lifts the exclusion. `schema.sql` is safe to re-run on an existing database to pick up new tables and functions.
+Editors remove a record with **Remove publication** in its edit dialog. A removed PubMed record's PMID is stored in `public.excluded_publications`, and the scheduled update skips it so the paper is not added back. Adding the same PMID again with **Add publication** lifts the exclusion. `schema.sql` is safe to re-run on an existing database to pick up new tables and functions.
 
 ## 2. Configure the website
 
@@ -66,7 +66,7 @@ python scripts/sync_database.py --csv publications.csv --seed
 
 This imports the current records without querying PubMed.
 
-## 4. Enable the weekly update
+## 4. Enable the scheduled update
 
 In **GitHub → CKR_pubs → Settings → Secrets and variables → Actions**, add:
 
@@ -78,7 +78,7 @@ In **GitHub → CKR_pubs → Settings → Secrets and variables → Actions**, a
 
 For the first run, select **Import publications.csv without querying PubMed**. On later manual runs, leave it unselected so PubMed is refreshed normally.
 
-The workflow runs every Monday at 7:00 am in the `Australia/Sydney` timezone. It downloads the live database first, refreshes PubMed fields, preserves associations marked as manual, writes the result back to Supabase, and then refreshes Scopus citation counts when a key is configured. It commits `publications.csv` as a backup.
+The workflow is scheduled for Mondays and Thursdays at 7:00 am in the `Australia/Sydney` timezone. It downloads the live database first, refreshes PubMed fields, preserves associations marked as manual, writes the result back to Supabase, and then refreshes Scopus citation counts when a key is configured. It commits `publications.csv` as a backup.
 
 If the workflow cannot commit the CSV, open **Settings → Actions → General → Workflow permissions** and allow workflows to write repository contents.
 
@@ -102,13 +102,13 @@ export SCOPUS_API_KEY='ELSEVIER_KEY'
 python3 scripts/sync_database.py --scopus-only --scopus-max-lookups 25
 ```
 
-4. For the weekly run, add repository secrets `SCOPUS_API_KEY` (and `SCOPUS_INSTTOKEN` if you have one). Without `SCOPUS_API_KEY` the weekly run skips Scopus. GitHub's servers are outside your institution's network, so a key without an institutional token may be refused there (HTTP 401/403); the log then says so and the rest of the update is unaffected.
+4. For the scheduled run, add repository secrets `SCOPUS_API_KEY` (and `SCOPUS_INSTTOKEN` if you have one). Without `SCOPUS_API_KEY` the scheduled run skips Scopus. GitHub's servers are outside your institution's network, so a key without an institutional token may be refused there (HTTP 401/403); the log then says so and the rest of the update is unaffected.
 
 `SCOPUS_MAX_LOOKUPS` (repository variable, default 2000) limits records per run; the API quota is 20,000 requests a week. Citation counts are never overwritten by a failed lookup, and `--no-citations` skips the Scopus refresh.
 
 ## 6. Social media posts for new publications
 
-After each weekly update, `scripts/social_posts.py` writes a post for every publication added since the previous run and schedules it through [Buffer](https://buffer.com) on each configured channel: the CKR LinkedIn page, Facebook page and X account. Each paper goes out at the same time on every channel. Posts go out on weekdays at 9am, 12pm and 3pm Sydney time, three hours apart. A larger batch carries over to the following days, and a new batch always starts at least three hours after the last post already queued. Public holidays are not skipped.
+After each scheduled update, `scripts/social_posts.py` writes a post for every publication added since the previous run and schedules it through [Buffer](https://buffer.com) on each configured channel: the CKR LinkedIn page, Facebook page and X account. Each paper goes out at the same time on every channel. Posts go out on weekdays at 9am, 12pm and 3pm Sydney time, three hours apart. A larger batch carries over to the following days, and a new batch always starts at least three hours after the last post already queued. Public holidays are not skipped.
 
 On LinkedIn and Facebook, each post has a two- or three-sentence plain-language summary that Claude (`claude-opus-5-5`) writes from the PubMed abstract. Below the summary come the title, the first author and journal, a DOI link (or a PubMed link if there is no DOI), and the hashtags: `#KidneyResearch` plus two or three that Claude picks for the paper's topic. On X, the post is one short sentence, the link and `#KidneyResearch`, kept within X's 280 characters. Posts are scheduled without review. Edit or delete them in Buffer's queue before they go out if needed.
 
@@ -151,12 +151,12 @@ To see example posts at any time without updating PubMed, run the workflow by ha
 
 Visitors have read-only access. An approved editor selects **Editor sign in**, enters their email and password, and then uses **Add publication** or **Edit record & associations**. Clicking **Save record** writes the record directly to Supabase; no CSV download or GitHub commit is required.
 
-For a new PubMed publication, enter its PMID and select **Populate from PubMed** before saving. Enter one project or programme per line. These assignments are stored with a manual source flag and retained by future weekly updates.
+For a new PubMed publication, enter its PMID and select **Populate from PubMed** before saving. Enter one project or programme per line. These assignments are stored with a manual source flag and retained by future scheduled updates.
 
 ## Backups and audit history
 
 - **Download CSV backup** exports the currently loaded database from the browser.
-- The weekly workflow commits an updated `publications.csv` to GitHub.
+- The scheduled workflow commits an updated `publications.csv` to GitHub.
 - `public.publication_history` stores each insert, update, and delete with its timestamp, editor ID, and before/after records.
 
 ## Local testing

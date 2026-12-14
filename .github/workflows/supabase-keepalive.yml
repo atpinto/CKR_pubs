@@ -1,8 +1,7 @@
 name: Keep Supabase awake
 
 # Supabase pauses free-tier projects after about 7 days without activity.
-# The weekly publication update runs right at that limit and keeps losing
-# the race, so ping the database every few days with one tiny query.
+# Ping the database independently in case a scheduled publication update fails.
 
 on:
   schedule:
